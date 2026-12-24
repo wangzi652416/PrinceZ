@@ -1,5 +1,8 @@
 (function(){
+  const R=window.runTraceIcons||{},D=window.detailTracedIcons||{};
+  const word=(key,label)=>R[key]?'<span class="rd-wordmark"><span class="rd-sr">'+label+'</span>'+R[key]+'</span>':label;
   const icon=(name)=>{
+    if(R[name])return R[name];const shared={privacy:'lock',edit:'edit',share:'share',photo:'skin',video:'video',plane:'plane'}[name];if(shared&&D[shared])return D[shared];
     const paths={
       run:'<circle cx="15.7" cy="3.4" r="2.1" fill="currentColor" stroke="none"/><path d="m4.1 9.9 4.2-2.8 4.5 1.2 2.4 3.2 3.7-2.7M12.6 8.2l-3.3 5.4 4 2.6-2.7 4.6M9.5 13.5l-4.5 7" stroke-width="2.7"/>',
       locate:'<circle cx="12" cy="12" r="6.6" stroke-width="2.3"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 1.9v3.6M12 18.5v3.6M1.9 12h3.6m13 0h3.6" stroke-width="2.3" stroke-linecap="butt"/>',
@@ -19,16 +22,16 @@
   window.renderRunDrawer=function({expanded=false}={}){
     return `<section class="run-drawer-root${expanded?' rd-open':''}" data-expanded="${expanded}">
       <div class="rd-map"><img src="./ui-assets/run-map-world.webp" alt="非地理定位的示意运动路线" draggable="false">
-        <button class="rd-head-chip" type="button" data-rd-action="back">${icon('run')} 户外跑步</button>
+        <button class="rd-head-chip" type="button" data-rd-action="back">${icon('run')} <span class="traced-type traced-outdoor-run">户外跑步</span></button>
         <span class="rd-gps">GPS <i></i><i></i><i></i><span class="rd-gps-heart">${icon('heart')}</span></span>
-        <button class="rd-live-chip" type="button" data-rd-action="toggle"><span class="rd-badge">保</span>运动实况</button>
+        <button class="rd-live-chip" type="button" data-rd-action="toggle"><span class="rd-badge">保</span>${word('live','运动实况')}</button>
         <button class="rd-locate" type="button" aria-label="定位" data-rd-action="定位">${icon('locate')}</button>
       </div>
       <section class="rd-sheet" aria-label="运动数据">
         <button class="rd-handle" type="button" aria-label="展开或收起运动数据" aria-expanded="${expanded}"><i></i></button>
         <button class="rd-mini" type="button" aria-label="展开运动数据" tabindex="${expanded?-1:0}" ${expanded?'inert':''}><span><strong data-rd-value="km">2.51</strong><small><span class="traced-type traced-total-distance">总距离</span></small></span><span><strong data-rd-value="time">18:00</strong><small><span class="traced-type traced-total-time">总时长</span></small></span><span><strong data-rd-value="pace">07′10″</strong><small><span class="traced-type traced-live-pace">实时配速</span></small></span></button>
         <div class="rd-content" ${expanded?'':'inert'}>
-          <button class="rd-music" data-rd-action="默认音乐" type="button"><span>${icon('music')}</span><div>默认音乐 <svg class="rd-chevron" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg><small>让音乐陪伴你的每一次运动</small></div></button>
+          <button class="rd-music" data-rd-action="默认音乐" type="button"><span>${icon('music')}</span><div>${word('music-title','默认音乐')} <svg class="rd-chevron" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg><small>让音乐陪伴你的每一次运动</small></div></button>
           <div class="rd-distance"><strong data-rd-value="km">2.51</strong><small><span class="traced-type traced-total-distance">总距离</span></small></div>
           <div class="rd-metrics"><div><strong data-rd-value="time">18:00</strong><small><span class="traced-type traced-total-time">总时长</span></small></div><div><strong data-rd-value="pace">07′10″</strong><small><span class="traced-type traced-live-pace">实时配速</span></small></div><div><strong data-rd-value="kcal">141</strong><small><span class="traced-type traced-total-burn">总消耗</span></small></div><div><strong><span data-rd-value="hr">144</span> <span class="rd-heart">${icon('heart')}</span></strong><small><span class="traced-type traced-live-heart">实时心率</span></small></div></div>
           <div class="rd-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -36,12 +39,12 @@
         </div>
       </section>
       <section class="rd-result" inert aria-label="运动结束回顾">
-        <header class="rd-result-header"><button type="button" data-rd-action="complete"><span class="traced-type traced-complete">完成</span></button><div><button aria-label="隐私" data-rd-action="隐私" type="button">${icon('lock')} 隐私</button><button aria-label="编辑" data-rd-action="编辑" type="button">${icon('edit')}</button><button aria-label="分享" data-rd-action="分享运动" type="button">${icon('share')}</button></div></header>
+        <header class="rd-result-header"><button type="button" data-rd-action="complete"><span class="traced-type traced-complete">完成</span></button><div><button aria-label="隐私" data-rd-action="隐私" type="button">${icon('privacy')} 隐私</button><button aria-label="编辑" data-rd-action="编辑" type="button">${icon('edit')}</button><button aria-label="分享" data-rd-action="分享运动" type="button">${icon('share')}</button></div></header>
         <div class="rd-result-scroll"><div class="rd-result-profile"><span>${icon('run')}</span><div>户外跑步<small>运动回顾</small></div></div>
         <div class="rd-result-distance"><b>${icon('run')} <span class="traced-type traced-outdoor-run">户外跑步</span></b><strong><span data-rd-value="km">2.51</span> <small>公里</small></strong></div>
-        <figure class="rd-result-map" aria-label="地图设计参考：同一张虚构地图与运动路线"><img src="./ui-assets/run-map-world.webp" alt="非地理定位的示意运动路线" draggable="false"><div><button data-rd-action="皮肤" type="button">${icon('photo')}<small>皮肤</small></button><button data-rd-action="视频" type="button">${icon('play')}<small>视频</small></button></div><span class="rd-map-legend" aria-label="配速色阶示意"><span>慢</span><i></i><span>快</span></span></figure>
+        <figure class="rd-result-map" aria-label="地图设计参考：同一张虚构地图与运动路线"><img src="./ui-assets/run-map-world.webp" alt="非地理定位的示意运动路线" draggable="false"><div><button data-rd-action="皮肤" type="button">${icon('photo')}<small>皮肤</small></button><button data-rd-action="视频" type="button">${icon('video')}<small>视频</small></button></div><span class="rd-map-legend" aria-label="配速色阶示意"><span>慢</span><i></i><span>快</span></span></figure>
         <section class="rd-result-data"><h3><span class="traced-type traced-sport-data">运动数据</span> <button data-rd-action="查看详情" type="button">查看详情</button></h3><div><span>训练时长<strong data-rd-value="time">18:00</strong></span><span>实时配速<strong data-rd-value="pace">07′10″</strong></span><span>运动消耗<strong><span data-rd-value="kcal">141</span> <small>千卡</small></strong></span><span>总时长<strong data-rd-value="total">18:00</strong></span><span>运动负荷<strong data-rd-value="load">27</strong></span><span>爬升高度<strong><span data-rd-value="elev">6</span> <small>米</small></strong></span><span>平均步频<strong data-rd-value="cad">164</strong></span><span>平均步幅<strong><span data-rd-value="stride">0.85</span> <small>米</small></strong></span></div></section></div>
-        <footer class="rd-result-footer"><button type="button" data-rd-action="发布动态">➤ 发布动态</button><button type="button" data-rd-action="分享运动">${icon('share')} 分享运动</button></footer>
+        <footer class="rd-result-footer"><button type="button" data-rd-action="发布动态">${icon('plane')} 发布动态</button><button type="button" data-rd-action="分享运动">${icon('share')} 分享运动</button></footer>
       </section>
     </section>`;
   };

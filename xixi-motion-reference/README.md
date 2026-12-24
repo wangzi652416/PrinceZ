@@ -28,3 +28,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v7.0: fix coupon docking at tall mobile heights, include walking and stairs in overview totals, apply ordered deferred scripts and trim unused chart placeholders from the offline cache.
 
 - v7.1: enforce 2.51–2.53 km and 16:00–19:59 for the fictional scenario, including the live near-finish timeline, historical rows and resulting calculations.
+
+- v7.2: vector trace the fixed running controls and labels; distinguish live unlocked control from result privacy icon, result video icon from resume/play, and reuse the shared publish glyph.
