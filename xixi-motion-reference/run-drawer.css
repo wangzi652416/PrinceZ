@@ -216,3 +216,6 @@
 .rd-map-legend span:last-child{color:#38d2e5}
 .rd-result-data h3 .traced-type{color:#222}
 @media(prefers-reduced-motion:reduce){.rd-map>img,.rd-ending .rd-map>img{transition:none}}
+/* No accidental scroll containers in the vertically animated running UI.
+   A browser focusing the now-hidden mini metrics button must not offset the map. */
+#main:has(.run-drawer-root),.run-drawer-root,.rd-map,.rd-sheet,.rd-content{overflow:clip}

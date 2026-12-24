@@ -20,3 +20,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v6.6: native shop navigation and campaign layout, vector fixed labels, price specimens and illustrated chips; coupon is a local example only, no personal coupon status.
 
 - v6.7: reference B detail now reuses shared native header and vector icons, metric layout, fictional map legend, trends and sticky action; no actual workout information.
+
+- v6.8: prevent hidden drawer controls from scrolling the map offscreen on compact mobile viewports; move focus before collapsing or hiding controls and clip overflow.
