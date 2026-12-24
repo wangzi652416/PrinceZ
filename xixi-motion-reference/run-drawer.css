@@ -219,3 +219,5 @@
 /* No accidental scroll containers in the vertically animated running UI.
    A browser focusing the now-hidden mini metrics button must not offset the map. */
 #main:has(.run-drawer-root),.run-drawer-root,.rd-map,.rd-sheet,.rd-content{overflow:clip}
+/* Live data spans preserve the full numeral scale when the unit remains nested. */
+.rd-result-data strong [data-rd-value]{display:inline;font:inherit;color:inherit;letter-spacing:inherit}
