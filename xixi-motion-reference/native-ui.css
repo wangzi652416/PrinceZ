@@ -303,3 +303,76 @@
 .schedule-reminder>div:nth-child(2){min-width:0;flex:1}
 .schedule-reminder p{max-width:285px;padding-right:14px;font-weight:500}
 .v64-schedule .coach h2{font-weight:550}
+
+/* v6.5 Courses: source-sized text, native scrollable sections and vector icons;
+   preserve only the supplied generic course visuals and informational examples. */
+#header:has(.course-header){background:#fff}
+#main.courses-main{container-type:inline-size;background:#fff;overflow:auto;min-height:0;overscroll-behavior:contain}
+.course-header{background:#fff}
+.course-header .searchline{height:clamp(54px,13.8vw,66px);display:flex;gap:clamp(15px,4vw,19px);padding:0 clamp(14px,3.75vw,18px);align-items:center}
+.course-header .search{height:clamp(36px,9.2vw,44px);flex:1;padding:0 clamp(13px,3.75vw,18px);gap:8px;border-radius:30px;background:#f1f1f1;color:#999;font-size:clamp(13px,3.2vw,15px);font-weight:400}
+.course-header .search svg{width:clamp(15px,3.9vw,19px);height:clamp(15px,3.9vw,19px);color:#999}
+.course-header .course-ai{display:grid;place-items:center;color:#8b78ff;width:32px;height:32px;flex:none}
+.course-header .course-ai svg{width:clamp(23px,5.8vw,28px);height:clamp(23px,5.8vw,28px)}
+.course-type{display:inline-flex!important;position:relative;align-items:center;justify-content:center;max-width:100%;font-size:0!important;line-height:1;color:inherit}
+.course-type .course-sr{position:absolute;overflow:hidden;width:1px!important;height:1px!important;padding:0!important;clip-path:inset(50%);white-space:nowrap}
+.course-type svg{height:clamp(12px,3.1vw,15px);width:auto;max-width:100%;display:block;fill:currentColor}
+.course-header .course-subnav{padding:0 clamp(14px,3.75vw,18px);height:clamp(48px,12.1vw,58px);display:flex;align-items:center;justify-content:flex-start;gap:clamp(18px,4.6vw,22px);background:#fff;white-space:nowrap}
+.course-header .course-subnav button{flex:none;font-weight:700;color:#999;padding:3px 0;background:none}
+.course-header .course-subnav button.active{color:#111}
+.course-header .course-subnav button.active:after{height:3px;bottom:2px;background:#16c98b;z-index:0}
+.course-header .course-subnav .course-type svg{height:clamp(16px,4.45vw,21.5px);width:auto}
+.course-header .course-subnav button.accent{color:#00a973;margin-left:2px}
+.course-header .course-report-compact{display:none}
+.course-header.course-scrolled .course-report-normal{display:none}
+.course-header.course-scrolled .course-report-compact{display:inline-flex}
+.course-header.course-scrolled .course-report-compact .course-type svg{height:clamp(18px,4.7vw,23px)}
+.courses-main .course-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(7px,1.9cqw,9px);margin:clamp(7px,2cqw,10px) clamp(14px,3.75cqw,18px) 0}
+.courses-main .course-grid button{height:clamp(61px,15.7cqw,76px);padding:8px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #eee;background:#f9f9f9;border-radius:3px;color:#777}
+.courses-main .course-grid button>svg{width:clamp(23px,5.8cqw,28px);height:clamp(23px,5.8cqw,28px);margin:0 auto}
+.courses-main .course-grid .course-type svg{height:clamp(11px,2.75cqw,13px);width:auto;margin:0}
+.courses-main .section-head{margin:clamp(31px,8.3cqw,40px) clamp(14px,3.75cqw,18px) clamp(12px,3.2cqw,15px);color:#101010;display:flex;align-items:center;justify-content:space-between}
+.courses-main .section-head .course-type svg{height:clamp(15px,3.85cqw,18.5px);width:auto}
+.courses-main .section-head button{color:#999;display:grid;place-items:center;width:20px;height:22px;padding:0}
+.courses-main .section-head button svg{width:17px;height:17px}
+.course-carousel{display:flex;gap:clamp(14px,4cqw,19px);padding:0 clamp(14px,3.75cqw,18px);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.course-slide{flex:0 0 91.5%;min-width:0;scroll-snap-align:start}
+.courses-main .course-row{width:100%;display:flex;align-items:flex-start;text-align:left;gap:clamp(10px,2.65cqw,13px);padding:0;margin:0 0 clamp(12px,3.65cqw,17.5px)}
+.courses-main .course-row img{width:clamp(99px,26.05cqw,125px);height:clamp(62px,16.2cqw,78px);object-fit:cover;border-radius:3px;flex:none}
+.course-row-body{flex:1;min-width:0;display:block}
+.courses-main .course-row strong{font-size:clamp(13px,3.35cqw,16px);font-weight:550;color:#171717;line-height:1.35;margin:0;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.courses-main .course-row .caption{font-size:clamp(12px,2.95cqw,14px);font-weight:400;color:#a0a0a0;margin-top:8px;white-space:nowrap}
+.courses-main .course-row .teal{display:flex;flex-wrap:wrap;gap:5px 7px;font-size:clamp(10px,2.75cqw,13px);font-weight:400;margin-top:7px;line-height:1.3;white-space:normal}
+.courses-main .course-row .orange{color:#ff7752;white-space:nowrap}
+.courses-main .course-row .green{color:#10bf84;white-space:nowrap}
+.courses-main .course-row .course-tag{border:1px solid #cdf1e2;border-radius:2px;padding:1px 4px;line-height:1.2;font-size:clamp(10px,2.55cqw,12px)}
+.course-wide-carousel{display:flex;gap:clamp(7px,1.9cqw,9px);padding:0 clamp(14px,3.75cqw,18px);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.courses-main .wide-card{height:clamp(122px,32.4cqw,156px);flex:0 0 78%;min-width:0;margin:0;scroll-snap-align:start;position:relative;overflow:hidden;background:#85888a;border-radius:2px}
+.courses-main .wide-card img{position:absolute;inset:0 0 0 auto;right:0;top:0;bottom:0;height:100%;width:67%;object-fit:cover;object-position:right center;opacity:.88}
+.courses-main .wide-card:after{background:linear-gradient(90deg,#85888a 0%,#85888a 28%,#85888a99 46%,transparent 76%)}
+.courses-main .wide-card span{position:absolute;z-index:2;top:50%;left:clamp(15px,4.4cqw,21px);transform:translateY(-50%);display:grid;gap:7px;text-align:left;max-width:78%;color:white}
+.courses-main .wide-card span b{font-size:clamp(15px,3.7cqw,18px);font-weight:600;line-height:1.25}
+.courses-main .wide-card span small{font-size:clamp(11px,2.8cqw,13.5px);color:#ddd;font-weight:400}
+.courses-main .course-wide-alt{background:#58505e}
+.courses-main .course-wide-alt:after{background:linear-gradient(90deg,#58505e 0%,#58505e 38%,#58505e88 69%,transparent)}
+.course-filter-row{display:flex;align-items:center;gap:6px;margin:0 clamp(14px,3.75cqw,18px) 12px;background:#fff}
+.course-filter-scroller{display:flex;align-items:center;gap:clamp(5px,1.6cqw,8px);overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.course-filter-scroller button{display:flex;align-items:center;justify-content:center;gap:5px;height:clamp(30px,7.7cqw,37px);padding:0 clamp(10px,2.75cqw,13px);border:1px solid #e4e4e4;border-radius:26px;flex:none;white-space:nowrap;color:#333}
+.course-filter-scroller button.active{background:#39333f;color:#fff;border-color:#39333f}
+.course-filter-scroller button>svg{height:clamp(14px,3.6cqw,17px);width:clamp(14px,3.6cqw,17px)}
+.course-filter-scroller .course-type svg{height:clamp(12px,3.15cqw,15px);width:auto}
+.course-filter-more{display:flex;align-items:center;justify-content:center;gap:4px;color:#9a9a9a;background:#fff;flex:none;padding:5px 0 5px 6px;border-left:1px solid #f3f3f3}
+.course-filter-more .course-type svg{height:clamp(12px,3.04cqw,14.5px)}
+.course-filter-more>svg{width:13px;height:13px}
+.course-more-list{padding:0 clamp(14px,3.75cqw,18px);padding-bottom:20px}
+.courses-main .course-row-more{padding:clamp(12px,3.4cqw,16px) 0;border-bottom:1px solid #f7f7f7;margin:0;min-height:clamp(108px,29cqw,139px)}
+.courses-main .course-row-more .caption{margin-top:8px}
+.courses-main .course-provider{font-size:clamp(11px,2.8cqw,13.5px);color:#777;line-height:1.2;margin-top:9px;white-space:nowrap}
+.courses-main .course-provider .orange{margin-left:4px}
+.courses-main .course-row-more .teal{margin-top:9px}
+/* The first card starts at the same inset as section headings; snap must
+   not silently consume that padding. Each horizontal group has equal rows. */
+.course-carousel,.course-wide-carousel{scroll-padding-inline-start:clamp(14px,3.75cqw,18px)}
+.courses-main .course-slide .course-row-early{height:clamp(62px,16.2cqw,78px);overflow:hidden}
+.courses-main .course-slide .course-row:last-child{margin-bottom:0}
+.courses-main .course-row strong{font-weight:500}
