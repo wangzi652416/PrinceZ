@@ -18,3 +18,5 @@ V6.4：日程页固定顶部切换条、三枚空值评分胶囊、AI 卡片、�
 
 V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动课程组、室内跑卡片与过滤器，校准课程文字字号与行距。
 - v6.6: native shop navigation and campaign layout, vector fixed labels, price specimens and illustrated chips; coupon is a local example only, no personal coupon status.
+
+- v6.7: reference B detail now reuses shared native header and vector icons, metric layout, fictional map legend, trends and sticky action; no actual workout information.
