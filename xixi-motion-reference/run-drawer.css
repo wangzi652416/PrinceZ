@@ -229,3 +229,15 @@
 .rd-head-chip .traced-type{font-size:inherit}
 .rd-controls .rd-pause svg{width:clamp(23px,6.1cqw,29px);height:clamp(23px,6.1cqw,29px)}
 .rd-result-footer button{display:flex;align-items:center;justify-content:center;gap:3px}
+/* Pre-start countdown uses fixed traced digits, stays over the map rather than
+   covering the whole screen, and starts the demo clock only after 1 ends. */
+.rd-countdown-number{position:absolute;z-index:4;pointer-events:none;top:50%;left:50%;width:auto;height:clamp(84px,24cqw,118px);display:grid;place-items:center;transform:translate(-50%,-50%);color:#20c187;opacity:0}
+.rd-countdown-number svg{height:100%;width:auto;display:block}
+.rd-countdown-number b{font-size:clamp(90px,26cqw,122px);font-weight:950;font-style:italic}
+.rd-counting .rd-countdown-number.rd-count-pop{animation:rd-count-pop 1s cubic-bezier(.2,.75,.25,1) both}
+@keyframes rd-count-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(1.16)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}47%{opacity:.98;transform:translate(-50%,-50%) scale(1)}78%,100%{opacity:0;transform:translate(-50%,-50%) scale(.94)}}
+.rd-counting .rd-live-chip{opacity:0;pointer-events:none}
+.rd-counting .rd-map>img{transform:translateY(0) scale(1.12);transition:none}
+.rd-counting .rd-gps{opacity:.4}
+.rd-counting .rd-mini{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.rd-counting .rd-countdown-number.rd-count-pop{animation:rd-count-fade 1s linear both}@keyframes rd-count-fade{0%,65%{opacity:1}100%{opacity:0}}}

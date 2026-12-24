@@ -19,15 +19,16 @@
     };
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>';
   };
-  window.renderRunDrawer=function({expanded=false}={}){
-    return `<section class="run-drawer-root${expanded?' rd-open':''}" data-expanded="${expanded}">
-      <div class="rd-map"><img src="./ui-assets/run-map-world.webp" alt="非地理定位的示意运动路线" draggable="false">
+  window.renderRunDrawer=function({expanded=false,countdown=false}={}){
+    return `<section class="run-drawer-root${expanded?' rd-open':''}${countdown?' rd-counting':''}" data-expanded="${expanded}">
+      <div class="rd-map"><img src="./ui-assets/${countdown?'run-map-ready':'run-map-world'}.svg?v=7.3.1" alt="非地理定位的示意运动路线" draggable="false">
         <button class="rd-head-chip" type="button" data-rd-action="back">${icon('run')} <span class="traced-type traced-outdoor-run">户外跑步</span></button>
         <span class="rd-gps">GPS <i></i><i></i><i></i><span class="rd-gps-heart">${icon('heart')}</span></span>
         <button class="rd-live-chip" type="button" data-rd-action="toggle"><span class="rd-badge">保</span>${word('live','运动实况')}</button>
+        <div class="rd-countdown-number" role="status" aria-live="polite" aria-label="开始倒计时"></div>
         <button class="rd-locate" type="button" aria-label="定位" data-rd-action="定位">${icon('locate')}</button>
       </div>
-      <section class="rd-sheet" aria-label="运动数据">
+      <section class="rd-sheet" aria-label="运动数据" ${countdown?'inert':''}>
         <button class="rd-handle" type="button" aria-label="展开或收起运动数据" aria-expanded="${expanded}"><i></i></button>
         <button class="rd-mini" type="button" aria-label="展开运动数据" tabindex="${expanded?-1:0}" ${expanded?'inert':''}><span><strong data-rd-value="km">2.51</strong><small><span class="traced-type traced-total-distance">总距离</span></small></span><span><strong data-rd-value="time">18:00</strong><small><span class="traced-type traced-total-time">总时长</span></small></span><span><strong data-rd-value="pace">07′10″</strong><small><span class="traced-type traced-live-pace">实时配速</span></small></span></button>
         <div class="rd-content" ${expanded?'':'inert'}>
@@ -42,23 +43,23 @@
         <header class="rd-result-header"><button type="button" data-rd-action="complete"><span class="traced-type traced-complete">完成</span></button><div><button aria-label="隐私" data-rd-action="隐私" type="button">${icon('privacy')} 隐私</button><button aria-label="编辑" data-rd-action="编辑" type="button">${icon('edit')}</button><button aria-label="分享" data-rd-action="分享运动" type="button">${icon('share')}</button></div></header>
         <div class="rd-result-scroll"><div class="rd-result-profile"><span>${icon('run')}</span><div>户外跑步<small>运动回顾</small></div></div>
         <div class="rd-result-distance"><b>${icon('run')} <span class="traced-type traced-outdoor-run">户外跑步</span></b><strong><span data-rd-value="km">2.51</span> <small>公里</small></strong></div>
-        <figure class="rd-result-map" aria-label="地图设计参考：同一张虚构地图与运动路线"><img src="./ui-assets/run-map-world.webp" alt="非地理定位的示意运动路线" draggable="false"><div><button data-rd-action="皮肤" type="button">${icon('photo')}<small>皮肤</small></button><button data-rd-action="视频" type="button">${icon('video')}<small>视频</small></button></div><span class="rd-map-legend" aria-label="配速色阶示意"><span>慢</span><i></i><span>快</span></span></figure>
+        <figure class="rd-result-map" aria-label="地图设计参考：同一张虚构地图与运动路线"><img src="./ui-assets/run-map-world.svg?v=7.3.1" alt="非地理定位的示意运动路线" draggable="false"><div><button data-rd-action="皮肤" type="button">${icon('photo')}<small>皮肤</small></button><button data-rd-action="视频" type="button">${icon('video')}<small>视频</small></button></div><span class="rd-map-legend" aria-label="配速色阶示意"><span>慢</span><i></i><span>快</span></span></figure>
         <section class="rd-result-data"><h3><span class="traced-type traced-sport-data">运动数据</span> <button data-rd-action="查看详情" type="button">查看详情</button></h3><div><span>训练时长<strong data-rd-value="time">18:00</strong></span><span>实时配速<strong data-rd-value="pace">07′10″</strong></span><span>运动消耗<strong><span data-rd-value="kcal">141</span> <small>千卡</small></strong></span><span>总时长<strong data-rd-value="total">18:00</strong></span><span>运动负荷<strong data-rd-value="load">27</strong></span><span>爬升高度<strong><span data-rd-value="elev">6</span> <small>米</small></strong></span><span>平均步频<strong data-rd-value="cad">164</strong></span><span>平均步幅<strong><span data-rd-value="stride">0.85</span> <small>米</small></strong></span></div></section></div>
         <footer class="rd-result-footer"><button type="button" data-rd-action="发布动态">${icon('plane')} 发布动态</button><button type="button" data-rd-action="分享运动">${icon('share')} 分享运动</button></footer>
       </section>
     </section>`;
   };
-  window.initRunDrawer=function(container,{onBack=()=>{},onInfo=()=>{},onChange=()=>{},onComplete=()=>{}}={}){
+  window.initRunDrawer=function(container,{countdown=false,onBack=()=>{},onInfo=()=>{},onChange=()=>{},onComplete=()=>{}}={}){
     const root=container.matches('.run-drawer-root')?container:container.querySelector('.run-drawer-root');
     if(!root)return;
     if(root.__rdInitialized)return root.__rdInitialized;
     const sheet=root.querySelector('.rd-sheet'), handle=root.querySelector('.rd-handle'), mini=root.querySelector('.rd-mini'), content=root.querySelector('.rd-content');
-    let expanded=root.dataset.expanded==='true',drag=null,swallowUntil=0,paused=false,visible=0,ending=false,hold=null,endTimer=null;
+    let expanded=root.dataset.expanded==='true',drag=null,swallowUntil=0,paused=false,visible=0,ending=false,hold=null,endTimer=null,countdownTimer=null,counting=!!countdown;
     const pauseGroup=root.querySelector('.rd-pause-group'),pauseButton=root.querySelector('.rd-pause'),stopButton=root.querySelector('.rd-stop'),result=root.querySelector('.rd-result'),tip=root.querySelector('.rd-end-tip');
-    const S=window.XixiScenario;S.begin();let lastRun=S.snapshot();const updateValues=r=>{const vals={km:S.km(r),time:S.duration(r.secs,false),total:S.duration(r.total,false),pace:S.pace(r.pace),kcal:r.kcal,hr:r.hr,load:r.load,elev:r.elev,cad:r.cad,stride:r.stride.toFixed(2)};for(const el of root.querySelectorAll("[data-rd-value]")){const v=String(vals[el.dataset.rdValue]??"");if(el.textContent!==v)el.textContent=v;}};const ticker=setInterval(()=>{if(!ending&&!paused){lastRun=S.snapshot();updateValues(lastRun);if(lastRun.secs>=1199)pauseState(true)}},1000);updateValues(lastRun);
-    const pauseState=value=>{if(ending||paused===value)return;if(!value&&lastRun.secs>=1199){tip.textContent="已达到本次训练时长上限";return;}paused=value;if(paused){S.pause();lastRun=S.snapshot();updateValues(lastRun)}else S.resume();root.classList.toggle('rd-paused',paused);pauseGroup.inert=!paused;pauseButton.inert=paused;tip.textContent=lastRun.secs>=1199?'已达到本次训练时长上限':'90 分钟后记录自动结束';};
+    const S=window.XixiScenario;let lastRun=null;const updateValues=r=>{const vals={km:S.km(r),time:S.duration(r.secs,false),total:S.duration(r.total,false),pace:S.pace(r.pace),kcal:r.kcal,hr:r.hr,load:r.load,elev:r.elev,cad:r.cad,stride:r.stride.toFixed(2)};for(const el of root.querySelectorAll("[data-rd-value]")){const v=String(vals[el.dataset.rdValue]??"");if(el.textContent!==v)el.textContent=v;}};let ticker=null;const startClock=()=>{S.begin();lastRun=S.snapshot();updateValues(lastRun);ticker=setInterval(()=>{if(!ending&&!paused&&!counting){lastRun=S.snapshot();updateValues(lastRun);if(lastRun.secs>=1199)pauseState(true)}},1000)};
+    const pauseState=value=>{if(ending||counting||paused===value)return;if(!value&&lastRun.secs>=1199){tip.textContent="已达到本次训练时长上限";return;}paused=value;if(paused){S.pause();lastRun=S.snapshot();updateValues(lastRun)}else S.resume();root.classList.toggle('rd-paused',paused);pauseGroup.inert=!paused;pauseButton.inert=paused;tip.textContent=lastRun.secs>=1199?'已达到本次训练时长上限':'90 分钟后记录自动结束';};
     const cancelHold=()=>{if(hold!==null){clearTimeout(hold);hold=null;}stopButton.classList.remove('rd-holding');};
-    function endRun(){if(ending)return;cancelHold();lastRun=S.finish();updateValues(lastRun);clearInterval(ticker);ending=true;drag=null;root.classList.remove('rd-dragging');root.classList.add('rd-ending');sheet.inert=true;root.querySelector('.rd-map').inert=true;endTimer=setTimeout(()=>{if(!root.isConnected)return;root.classList.add('rd-ended');result.inert=false;result.querySelector('.rd-result-scroll').scrollTop=0;},1150);}
+    function endRun(){if(ending||counting)return;cancelHold();lastRun=S.finish();updateValues(lastRun);clearInterval(ticker);ending=true;drag=null;root.classList.remove('rd-dragging');root.classList.add('rd-ending');sheet.inert=true;root.querySelector('.rd-map').inert=true;endTimer=setTimeout(()=>{if(!root.isConnected)return;root.classList.add('rd-ended');result.inert=false;result.querySelector('.rd-result-scroll').scrollTop=0;},1150);}
     stopButton.addEventListener('pointerdown',e=>{if(ending||!paused||e.button!==0)return;e.preventDefault();try{stopButton.setPointerCapture(e.pointerId)}catch(_){}cancelHold();stopButton.classList.add('rd-holding');hold=setTimeout(endRun,1200);});
     stopButton.addEventListener('pointerup',()=>{if(ending)return;cancelHold();tip.textContent='长按结束运动';});
     stopButton.addEventListener('pointercancel',cancelHold);
@@ -67,13 +68,29 @@
     function paint(h){const [min,max]=length();visible=Math.max(min,Math.min(max,h));const p=(visible-min)/Math.max(1,max-min);root.style.setProperty('--rd-visible',visible+'px');root.style.setProperty('--rd-progress',p);root.style.setProperty('--rd-mini-opacity',Math.max(0,1-p*3));root.style.setProperty('--rd-content-opacity',Math.min(1,Math.max(0,(p-.1)*1.8)));root.style.setProperty('--rd-map-shift',(-27*p)+'%');root.style.setProperty('--rd-map-scale',String(1-.16*p));root.style.setProperty('--rd-camera-scale',String(1.84-.16*p));root.style.setProperty('--rd-camera-shift',(-4-16*p)+'%');root.style.setProperty('--rd-live-shift',(-1*p)+'%');}
     function snap(value,notify=true){if(ending)return;const prev=expanded;expanded=!!value;root.dataset.expanded=String(expanded);root.classList.toggle('rd-open',expanded);handle.setAttribute('aria-expanded',String(expanded));if(expanded&&document.activeElement===mini)handle.focus({preventScroll:true});if(!expanded&&content.contains(document.activeElement))handle.focus({preventScroll:true});mini.tabIndex=expanded?-1:0;mini.inert=expanded;content.inert=!expanded;paint(length()[expanded?1:0]);root.scrollTop=0;sheet.scrollTop=0;container.scrollTop=0;if(prev!==expanded&&notify)onChange(expanded);}
     const stop=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=drag.startY-e.clientY,elapsed=Math.max(1,performance.now()-drag.start);const changed=drag.moved;root.classList.remove('rd-dragging');if(changed){swallowUntil=Date.now()+300;const [min,max]=length();const p=(visible-min)/(max-min);const quick=Math.abs(dx)>28&&Math.abs(dx/elapsed)>.25;snap(quick?dx>0:(p>.5));}else snap(expanded,false);drag=null;};
-    sheet.addEventListener('pointerdown',e=>{if(ending||e.button!==0||e.target.closest('[data-rd-action]'))return;drag={id:e.pointerId,startY:e.clientY,startH:visible,start:performance.now(),moved:false};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
+    sheet.addEventListener('pointerdown',e=>{if(ending||counting||e.button!==0||e.target.closest('[data-rd-action]'))return;drag={id:e.pointerId,startY:e.clientY,startH:visible,start:performance.now(),moved:false};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
     sheet.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const offset=drag.startY-e.clientY;if(!drag.moved&&Math.abs(offset)>6){drag.moved=true;root.classList.add('rd-dragging');try{sheet.setPointerCapture(e.pointerId)}catch(_){}}if(drag.moved){e.preventDefault();paint(drag.startH+offset);}});
     sheet.addEventListener('pointerup',stop);sheet.addEventListener('pointercancel',stop);
-    root.addEventListener('click',e=>{if(Date.now()<swallowUntil){e.preventDefault();e.stopPropagation();return;}const b=e.target.closest('button');if(!b)return;if(b===handle||b===mini||b.dataset.rdAction==='toggle')snap(!expanded);else if(b.dataset.rdAction==='back')onBack();else if(b.dataset.rdAction==='pause'){pauseState(true);}else if(b.dataset.rdAction==='resume'){pauseState(false);}else if(b.dataset.rdAction==='stop'){if(!ending)tip.textContent='长按结束运动';}else if(b.dataset.rdAction==='complete'){observer.disconnect();onComplete();}else if(b.dataset.rdAction)onInfo(b.dataset.rdAction);});
+    root.addEventListener('click',e=>{if(counting){const b=e.target.closest('button');if(b?.dataset.rdAction==='back')onBack();return}if(Date.now()<swallowUntil){e.preventDefault();e.stopPropagation();return;}const b=e.target.closest('button');if(!b)return;if(b===handle||b===mini||b.dataset.rdAction==='toggle')snap(!expanded);else if(b.dataset.rdAction==='back')onBack();else if(b.dataset.rdAction==='pause'){pauseState(true);}else if(b.dataset.rdAction==='resume'){pauseState(false);}else if(b.dataset.rdAction==='stop'){if(!ending)tip.textContent='长按结束运动';}else if(b.dataset.rdAction==='complete'){observer.disconnect();onComplete();}else if(b.dataset.rdAction)onInfo(b.dataset.rdAction);});
     handle.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();snap(e.key==='ArrowUp');}});
     const observer=new ResizeObserver(()=>{if(!drag)snap(expanded,false);});observer.observe(root);
-    const api={setExpanded:value=>snap(value,false),getExpanded:()=>expanded,destroy:()=>{observer.disconnect();cancelHold();clearTimeout(endTimer);clearInterval(ticker)}};
-    root.__rdInitialized=api;snap(expanded,false);return api;
+    const api={setExpanded:value=>snap(value,false),getExpanded:()=>expanded,destroy:()=>{observer.disconnect();cancelHold();clearTimeout(endTimer);clearTimeout(countdownTimer);clearInterval(ticker)}};
+    root.__rdInitialized=api;snap(expanded,false);
+    if(counting){
+      const el=root.querySelector('.rd-countdown-number'),targetMap=root.querySelector('.rd-map>img');
+      const zero={km:'0.00',time:'00:00',total:'00:00',pace:"–′––″",kcal:'0',hr:'--'};
+      for(const x of root.querySelectorAll('[data-rd-value]'))if(zero[x.dataset.rdValue]!==undefined)x.textContent=zero[x.dataset.rdValue];
+      const started=performance.now();
+      let shown=0;
+      function tickCountdown(){
+        if(!root.isConnected)return;
+        const elapsed=performance.now()-started,n=3-Math.floor(elapsed/1000);
+        if(n<=0){counting=false;root.classList.remove('rd-counting');el.innerHTML='';el.setAttribute('aria-label','运动开始');targetMap.src='./ui-assets/run-map-world.svg?v=7.3.1';sheet.inert=false;startClock();snap(true);return}
+        if(n!==shown){shown=n;el.innerHTML=window.runCountdownDigits?.[String(n)]||'<b>'+n+'</b>';el.setAttribute('aria-label','倒计时 '+n);el.classList.remove('rd-count-pop');void el.offsetWidth;el.classList.add('rd-count-pop')}
+        countdownTimer=setTimeout(tickCountdown,Math.max(10,1000-(elapsed%1000)));
+      }
+      tickCountdown();
+    }else startClock();
+    return api;
   };
 })();
