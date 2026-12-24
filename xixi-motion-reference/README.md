@@ -32,3 +32,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v7.2: vector trace the fixed running controls and labels; distinguish live unlocked control from result privacy icon, result video icon from resume/play, and reuse the shared publish glyph.
 
 - v7.3: three source-traced countdown digits, 3-second GO transition with zero counters then the bounded fictional near-finish scenario begins and expands automatically; native scalable maps reconstructed from existing synthetic topology. No geographic location or real route data.
+
+- v7.4: preload the ready map so the GO countdown has its SVG on first tap, stable installed-app identity and sports launch, preserve one previous complete offline bundle and reuse exact unchanged assets on upgrade.
