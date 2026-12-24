@@ -26,3 +26,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v6.9: persistent single disclosure, fully fictional linked scenario, local live timer and simulated distance/energy/heart, finish snapshots flow into schedule and record list; metrics and chart series share the seeded scenario. No sensors, real account or external workout submissions.
 
 - v7.0: fix coupon docking at tall mobile heights, include walking and stairs in overview totals, apply ordered deferred scripts and trim unused chart placeholders from the offline cache.
+
+- v7.1: enforce 2.51–2.53 km and 16:00–19:59 for the fictional scenario, including the live near-finish timeline, historical rows and resulting calculations.
