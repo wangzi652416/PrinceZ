@@ -24,3 +24,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v6.8: prevent hidden drawer controls from scrolling the map offscreen on compact mobile viewports; move focus before collapsing or hiding controls and clip overflow.
 
 - v6.9: persistent single disclosure, fully fictional linked scenario, local live timer and simulated distance/energy/heart, finish snapshots flow into schedule and record list; metrics and chart series share the seeded scenario. No sensors, real account or external workout submissions.
+
+- v7.0: fix coupon docking at tall mobile heights, include walking and stairs in overview totals, apply ordered deferred scripts and trim unused chart placeholders from the offline cache.
