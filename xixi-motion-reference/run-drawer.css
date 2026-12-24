@@ -202,3 +202,17 @@
 /* The map is an edge-to-edge camera canvas; don't letterbox it during collapse. */
 .rd-map>img{object-fit:cover;mask-image:linear-gradient(to bottom,transparent,#000 1.5%,#000 98.5%,transparent);mask-composite:add;-webkit-mask-composite:source-over}
 .rd-ending .rd-map>img{object-fit:contain;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 2%,#000 98%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+
+/* v6.2: one complete fictional cartographic canvas at every camera position.
+   No central rectangular overlay, no separate background during end zoom. */
+.run-drawer-root{--rd-camera-scale:1.84;--rd-camera-shift:-4%}
+.rd-map>img{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;min-height:0;max-width:none;object-fit:cover;object-position:center;transform:translateY(var(--rd-camera-shift)) scale(var(--rd-camera-scale));transform-origin:50% 50%;mask:none;-webkit-mask:none;transition:transform .34s cubic-bezier(.2,.75,.25,1)}
+.rd-dragging .rd-map>img{transition:none}
+.rd-ending .rd-map>img{inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:translateY(0) scale(1.04);transform-origin:center;mask:none;-webkit-mask:none;transition:transform .68s cubic-bezier(.21,.68,.25,1)}
+.rd-result-map{background:#f8f4f1;overflow:hidden}
+.rd-result-map>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:center;transform:none;mask:none;-webkit-mask:none}
+.rd-result-map .rd-map-legend{position:absolute;bottom:12px;left:13px;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:550;color:#f36962}
+.rd-map-legend i{width:clamp(33px,10.5cqw,50px);height:4px;border-radius:3px;background:linear-gradient(90deg,#fa645d,#ffbb57,#1ebc80,#3dd3e8)}
+.rd-map-legend span:last-child{color:#38d2e5}
+.rd-result-data h3 .traced-type{color:#222}
+@media(prefers-reduced-motion:reduce){.rd-map>img,.rd-ending .rd-map>img{transition:none}}
