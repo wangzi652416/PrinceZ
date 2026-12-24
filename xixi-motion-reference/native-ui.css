@@ -192,3 +192,114 @@
 #bottom.profile-nav .sports-type svg{height:clamp(15px,4.1vw,19px);width:auto}
 
 .profile-main .year{width:calc(100% - clamp(28px,7.5cqw,36px))}.profile-records .record .rbody strong{gap:5px}.profile-records .record-pb svg{width:35px;height:17px;max-width:100%;max-height:none}
+
+/* Schedule: pinned top controls, original card rhythm, vector UI glyphs.
+   Unavailable personal health values remain shown as empty demo values. */
+#app:has(.schedule-main){background:radial-gradient(ellipse at 0% 27%,#dddff6 0%,transparent 54%),radial-gradient(ellipse at 100% 0%,#f9e9eb 0%,transparent 55%),#f5f2f6}
+#app:has(.schedule-main) #header{background:transparent}
+#main.schedule-main{container-type:inline-size;background:transparent;overflow:auto;min-height:0;overscroll-behavior:contain}
+.schedule-header{height:clamp(56px,13.7vw,66px);padding:0 clamp(14px,3.75vw,18px);display:flex;align-items:center;justify-content:space-between;background:#f6f0f5d9}
+.schedule-switch{display:flex;align-items:center;gap:4px;border:1px solid #e6e2e8;border-radius:28px;height:clamp(36px,9.2vw,44px);overflow:hidden}
+.schedule-switch button{height:100%;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.schedule-switch .sc-cal-switch{width:clamp(45px,11.6vw,56px);background:#fff;border-radius:28px;color:#333}
+.schedule-switch .sc-cal-switch svg{width:clamp(17px,4.2vw,20px);height:clamp(17px,4.2vw,20px)}
+.schedule-switch .sc-ai-switch{padding:0 clamp(9px,2.6vw,13px);color:#9580ff}
+.schedule-switch .sc-ai-switch>svg{width:clamp(21px,5.2vw,25px);height:clamp(21px,5.2vw,25px)}
+.sc-ai-label{max-width:0;opacity:0;overflow:hidden;transition:max-width .2s ease,opacity .2s ease}
+.sc-scrolled .sc-ai-label{max-width:72px;opacity:1}
+.sc-ai-label .sc-type svg{height:13.5px;width:auto}
+.schedule-top-actions{display:flex;gap:8px}
+.schedule-top-actions button{border:1px solid #e9e4e8;border-radius:50%;height:clamp(35px,9.1vw,44px);width:clamp(35px,9.1vw,44px);display:grid;place-items:center;color:#393340}
+.schedule-top-actions button>svg{width:clamp(20px,5vw,24px);height:clamp(20px,5vw,24px)}
+.schedule-top-actions .sc-energy{color:#20c789}
+.sc-type{display:inline-flex!important;position:relative;align-items:center;justify-content:center;max-width:100%;color:inherit;font-size:0!important;line-height:1}
+.sc-type .sc-sr{position:absolute;overflow:hidden;width:1px!important;height:1px!important;padding:0!important;clip-path:inset(50%);white-space:nowrap}
+.sc-type svg{display:block;width:auto;height:clamp(12px,3.1vw,15px);max-width:100%;fill:currentColor;overflow:visible}
+.schedule.v64-schedule{background:transparent;min-height:100%;padding:clamp(13px,3.5cqw,17px) clamp(14px,3.75cqw,18px) 20px}
+.v64-schedule .score-grid{gap:clamp(8px,2.1cqw,10px);margin-bottom:clamp(14px,3.75cqw,18px)}
+.v64-schedule .score{border-radius:35px;min-height:clamp(53px,13cqw,62px);padding:8px 10px;gap:7px;background:#eeebf1;color:#999}
+.v64-schedule .score:nth-child(n+2){background:#efe9ee}
+.v64-schedule .sc-gauge{width:clamp(32px,8.4cqw,40px);height:clamp(32px,8.4cqw,40px);flex:0 0 auto}
+.v64-schedule .score .sc-type svg{height:clamp(9px,2.4cqw,11.5px)}
+.v64-schedule .score strong{font-size:clamp(15px,4.05cqw,19px);font-family:XixiRefMetric,-apple-system,sans-serif;color:#111;font-weight:650;margin-top:3px}
+.v64-schedule .coach{padding:clamp(22px,5.6cqw,27px);margin-bottom:clamp(12px,2.9cqw,14px);border-radius:clamp(15px,4.2cqw,20px);background:#fff}
+.sc-coach-name{display:flex;align-items:center;gap:6px;color:#36333c;line-height:1}
+.sc-coach-name>svg{width:clamp(19px,4.9cqw,23px);height:clamp(19px,4.9cqw,23px)}
+.sc-coach-name .sc-type svg{height:clamp(15px,3.7cqw,18px)}
+.sc-caret{font-size:15px;font-weight:650;color:#555}
+.v64-schedule .coach h2{font-size:clamp(20px,5.05cqw,24px);line-height:1.37;color:#101010;font-weight:600;margin:clamp(13px,3.5cqw,17px) 0 0;letter-spacing:.1px}
+.v64-schedule .coach .link{display:inline-flex;align-items:center;gap:3px;color:#9b87ff;font-weight:550;margin:clamp(17px,4.7cqw,23px) 0 9px;padding:0}
+.v64-schedule .coach .link .sc-type svg{height:clamp(12px,3.05cqw,14.5px)}
+.v64-schedule .coach .link>svg{width:14px;height:14px}
+.sc-preview{height:clamp(53px,14cqw,67px);display:flex;align-items:center;justify-content:space-between;gap:15px;margin:5px 4px 13px;pointer-events:none;filter:blur(5px);opacity:.62}
+.sc-preview>div:first-child{display:flex;align-items:center;gap:14px}
+.sc-preview>div:first-child>i{width:clamp(39px,10.2cqw,49px);height:clamp(39px,10.2cqw,49px);background:#e2f1ff;border-radius:50%;box-shadow:inset 0 0 0 12px #d8eafd}
+.sc-preview>div:first-child>i::after{content:'';width:18px;height:18px;background:#8baaf4;border-radius:3px;display:block;margin:15px auto}
+.sc-preview b,.sc-preview small{display:block;border-radius:5px;background:#aaa;height:10px;width:41px;margin:5px 0}
+.sc-preview small{width:58px;background:#d5d5d5;height:8px}
+.sc-preview-pill{display:flex;align-items:center;gap:7px;border-radius:30px;background:#f0edf3;padding:10px 14px}
+.sc-preview-pill i{width:16px;height:16px;border-radius:50%;background:#7b7187}
+.sc-preview-pill b{width:45px;background:#b1a8b6}
+.v64-schedule .coach .dual{gap:clamp(12px,3.75cqw,18px)}
+.v64-schedule .coach .dual button{height:clamp(44px,11cqw,53px);border-radius:32px;padding:0;width:50%;font-weight:500;display:grid;place-items:center}
+.v64-schedule .coach .dual button:first-child{color:#fff;background:linear-gradient(160deg,#839fff,#9c6ff7 62%,#df69f4)}
+.v64-schedule .coach .dual button+button{background:#f1f1f1;color:#a3a3a3}
+.v64-schedule .coach .dual .sc-type svg{height:clamp(14px,3.8cqw,18px)}
+.v64-schedule .calendar{padding:clamp(20px,5.2cqw,25px) clamp(19px,4.7cqw,22.5px) clamp(18px,4.6cqw,22px);border-radius:clamp(15px,4.2cqw,20px);margin-bottom:clamp(12px,2.9cqw,14px);background:white}
+.v64-schedule .days{grid-template-columns:repeat(7,1fr);margin-bottom:clamp(24px,6cqw,29px);gap:3px}
+.v64-schedule .days button{font-size:clamp(11px,2.85cqw,13.5px);font-weight:500;color:#8e8e8e;padding:0}
+.v64-schedule .days button span{width:clamp(32px,8.3cqw,40px);height:clamp(32px,8.3cqw,40px);font-size:clamp(13px,3.2cqw,15px);font-weight:400;margin-bottom:7px}
+.v64-schedule .days button.active span{background:#544d5e;border-color:#544d5e;color:#fff}
+.sc-section-label{display:flex;align-items:center;justify-content:space-between;color:#a0a0a0;font-size:clamp(13px,3.2cqw,15.5px);font-weight:450;margin-bottom:12px}
+.sc-section-label .sc-type svg{height:clamp(12px,3.1cqw,15px)}
+.sc-section-label button{padding:2px;color:#c6c6c6;display:grid;place-items:center}
+.sc-section-label button svg{width:15px;height:15px}
+.v64-schedule .recent{height:clamp(62px,15.9cqw,76px);padding:7px 0;gap:clamp(11px,3.3cqw,16px)}
+.v64-schedule .recent img,.sc-run-thumb{width:clamp(41px,10.2cqw,49px);height:clamp(41px,10.2cqw,49px);border-radius:7px;object-fit:cover;flex:none}
+.sc-run-thumb{background:linear-gradient(135deg,#0ca472,#22be95 55%,#73d1b4);color:white;display:grid;place-items:center}
+.sc-run-thumb svg{width:50%;height:60%;color:#fff}
+.v64-schedule .recent strong{font-size:clamp(13px,3.35cqw,16px);font-weight:550;color:#161616;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.sc-start{height:clamp(33px,8.3cqw,40px);width:clamp(68px,19.2cqw,92px);background:#eeebf0;color:#554c60;display:flex;justify-content:center;align-items:center;gap:5px;border-radius:25px;flex:none}
+.sc-start>svg{width:clamp(14px,3.6cqw,17px);height:clamp(14px,3.6cqw,17px)}
+.sc-start .sc-type svg{height:clamp(12px,3.1cqw,15px)}
+.sc-daily-title{margin-top:clamp(17px,4.7cqw,23px);padding-top:clamp(18px,4.6cqw,22px);border-top:1px solid #f0f0f0;margin-bottom:18px}
+.v64-schedule .daily{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 26px;padding-bottom:clamp(20px,6cqw,29px);gap:8px;border-bottom:1px solid #f0f0f0}
+.v64-schedule .daily button{display:flex;flex-direction:column;align-items:center;gap:11px;font-size:15px;padding:0;color:#111}
+.v64-schedule .daily button .sc-daily-icon{width:clamp(44px,11.1cqw,54px);height:clamp(44px,11.1cqw,54px);margin:0;border-radius:50%;display:grid;place-items:center;color:#8d73ff;background:#f3efff}
+.v64-schedule .daily button:nth-child(2) .sc-daily-icon{background:#ebf8d2;color:#8bbd2e}
+.v64-schedule .daily button:nth-child(3) .sc-daily-icon{background:#e7f1ff;color:#598bff}
+.v64-schedule .daily button:nth-child(4) .sc-daily-icon{background:#f5f5f5;color:#777}
+.sc-daily-icon>svg{width:clamp(21px,5.3cqw,25px);height:clamp(21px,5.3cqw,25px)}
+.v64-schedule .daily button .sc-type{width:auto;height:auto;background:transparent;color:#111;display:inline-flex;margin:0}
+.v64-schedule .daily button .sc-type svg{height:clamp(12px,3.3cqw,16px)}
+.sc-log-list{position:relative}
+.sc-log-list::before{content:'';position:absolute;left:calc(clamp(35px,9.2cqw,44px) + clamp(15px,4.0cqw,19px) + clamp(18px,4.6cqw,22px));top:35px;bottom:35px;width:2px;background:#f0eef3;z-index:0}
+.v64-schedule .log{min-height:clamp(69px,17cqw,82px);padding:5px 0;gap:clamp(12px,3.7cqw,18px);display:flex;align-items:center;width:100%;position:relative;text-align:left}
+.v64-schedule .log time{font-size:clamp(11px,3cqw,14px);font-weight:650;color:#6b6b6b;width:clamp(35px,9.2cqw,44px);flex:none}
+.sc-log-bubble{position:relative;width:clamp(38px,9.3cqw,45px);height:clamp(45px,11.2cqw,54px);border-radius:50%;display:grid;place-items:center;flex:none;background:#f4f0ff;color:#8d73ff}
+.sc-log-bubble.running{background:#e4fbf2;color:#1cca8e}
+.sc-log-bubble svg{width:clamp(14px,3.7cqw,18px);height:clamp(14px,3.7cqw,18px)}
+.v64-schedule .log p{font-size:clamp(13px,3.3cqw,16px);font-weight:500;color:#2d2d2d;line-height:1.25;min-width:0;flex:1}
+.v64-schedule .log p small{font-size:clamp(11px,2.75cqw,13px);color:#929292;margin-top:7px;font-weight:400}
+.sc-check{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:none}
+.sc-check svg{width:clamp(17px,4.25cqw,20px);height:clamp(17px,4.25cqw,20px)}
+.sc-check small{font-size:clamp(9px,2.2cqw,10px);color:#c9c9c9;font-weight:400}
+.v64-schedule .sc-quick{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:clamp(15px,4.2cqw,20px);margin:0 0 14px;padding:clamp(14px,4.3cqw,20px) 7px}
+.v64-schedule .sc-quick button{display:flex;flex-direction:column;align-items:center;gap:9px;color:#a2a2a2;padding:0;position:relative}
+.sc-quick button+button::before{content:'';position:absolute;left:0;top:17%;height:50%;width:1px;background:#e4e4e4}
+.v64-schedule .sc-quick button>svg{width:clamp(18px,4.7cqw,22px);height:clamp(18px,4.7cqw,22px);color:#333}
+.v64-schedule .sc-quick button .sc-type svg{height:clamp(10px,2.6cqw,12.5px)}
+.schedule-reminder{display:flex;align-items:flex-start;gap:clamp(14px,3.75cqw,18px);background:#fff;border-radius:clamp(15px,4.2cqw,20px);padding:clamp(19px,4.6cqw,22px);position:relative;margin-bottom:18px}
+.sc-reminder-icon{width:clamp(37px,9.3cqw,45px);height:clamp(37px,9.3cqw,45px);flex:none;border-radius:50%;display:grid;place-items:center;background:#e7f1ff;color:#5d8dff}
+.sc-reminder-icon svg{width:clamp(18px,4.6cqw,22px);height:clamp(18px,4.6cqw,22px)}
+.schedule-reminder p{padding-right:14px;font-size:clamp(14px,3.6cqw,17px);color:#111;font-weight:550;line-height:1.55;margin:3px 0 14px}
+.sc-reminder-btn{height:clamp(34px,9cqw,44px);padding:0 17px;background:#f5f5f5;border-radius:30px;color:#111;display:grid;place-items:center}
+.sc-reminder-btn .sc-type svg{height:clamp(12px,3.2cqw,15.5px)}
+.sc-reminder-close{position:absolute;right:17px;top:13px;color:#ccc;font-size:25px;font-weight:400}
+.v64-schedule .source-note{color:#b7b7b7;font-size:clamp(11px,2.75cqw,13px);margin:12px 0 34px}
+.sc-float{position:fixed;right:max(15px,calc((100vw - 480px) / 2 + 18px));bottom:calc(72px + env(safe-area-inset-bottom));width:clamp(51px,13vw,63px);height:clamp(51px,13vw,63px);border-radius:50%;display:grid;place-items:center;background:#574f61;color:white;z-index:6;box-shadow:0 4px 12px #00000014}
+.sc-float svg{width:49%;height:49%}
+/* Keep the reminder copy at the source's two-line reading measure. */
+.schedule-reminder>div:nth-child(2){min-width:0;flex:1}
+.schedule-reminder p{max-width:285px;padding-right:14px;font-weight:500}
+.v64-schedule .coach h2{font-weight:550}
