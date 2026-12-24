@@ -17,3 +17,4 @@ V6.3：我的/记录列表的原图控制图标、固定标签、版式和滚动
 V6.4：日程页固定顶部切换条、三枚空值评分胶囊、AI 卡片、日常记录与时间轴、底部提醒卡；13 个独立图标、20 个固定文字矢量化。
 
 V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动课程组、室内跑卡片与过滤器，校准课程文字字号与行距。
+- v6.6: native shop navigation and campaign layout, vector fixed labels, price specimens and illustrated chips; coupon is a local example only, no personal coupon status.
