@@ -26,3 +26,22 @@
 .map-tools button svg{width:18px;height:18px;color:#64675e}
 
 .public-reference{flex:none;z-index:40;position:relative;background:#342e3c;color:#fff;font-size:10px;text-align:center;letter-spacing:.04em;padding:4px 8px;line-height:1.25;font-weight:550}
+@font-face{font-family:XixiRefDisplay;src:url('./ui-assets/xixi-reference-display.ttf') format('truetype');font-display:swap;font-weight:800;unicode-range:U+002D-002E,U+0030-003A,U+2032-2033}
+@font-face{font-family:XixiRefMetric;src:url('./ui-assets/xixi-reference-metric.ttf') format('truetype');font-display:swap;font-weight:650;unicode-range:U+002D-002E,U+0030-003A,U+2032-2033}
+.rd-distance strong,.rd-result-distance strong,.fd-distance strong,.distance-hero strong{font-family:XixiRefDisplay,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif!important;font-weight:800!important;font-synthesis:none;font-variant-numeric:normal!important;letter-spacing:0!important}
+.rd-mini strong,.rd-metrics strong,.rd-result-data strong,.fd-metric-grid strong,.fd-chart-summary b,.fd-effects strong,.fd-ability strong,.fd-trend strong,.metric-grid strong,.record .rbody strong{font-family:XixiRefMetric,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif!important;font-weight:650!important;font-synthesis:none;font-variant-numeric:normal!important;letter-spacing:0!important}
+.traced-type{display:inline-block!important;vertical-align:middle;--trace-h:14px;height:var(--trace-h);width:calc(var(--trace-h)*var(--trace-ratio));font-size:0!important;line-height:1!important;overflow:hidden;color:inherit;background:currentColor;mask:var(--trace-image) center / contain no-repeat;-webkit-mask:var(--trace-image) center / contain no-repeat;white-space:nowrap;pointer-events:none}
+.traced-type.traced-complete{--trace-h:15px}
+.traced-type.traced-sport-data,.traced-type.traced-outdoor-run{--trace-h:17px}
+.rd-content .traced-type,.rd-mini .traced-type{--trace-h:clamp(11px,3.45cqw,16px);margin-top:6px}
+.rd-mini .traced-type{align-self:center;margin-top:0}
+.rd-result-data h3 .traced-type{--trace-h:17px}
+.fd-hero h2 .traced-type,.distance-hero h2 .traced-type{--trace-h:18px}
+.traced-total-distance{--trace-ratio:3.090909;--trace-image:url('./ui-assets/type-total-distance.svg')}
+.traced-total-time{--trace-ratio:3.186047;--trace-image:url('./ui-assets/type-total-time.svg')}
+.traced-live-pace{--trace-ratio:4.279070;--trace-image:url('./ui-assets/type-live-pace.svg')}
+.traced-total-burn{--trace-ratio:3.113636;--trace-image:url('./ui-assets/type-total-burn.svg')}
+.traced-live-heart{--trace-ratio:4.255814;--trace-image:url('./ui-assets/type-live-heart.svg')}
+.traced-sport-data{--trace-ratio:4.285714;--trace-image:url('./ui-assets/type-sport-data.svg')}
+.traced-outdoor-run{--trace-ratio:4.220000;--trace-image:url('./ui-assets/type-outdoor-run.svg')}
+.traced-complete{--trace-ratio:2.090909;--trace-image:url('./ui-assets/type-complete.svg')}

@@ -192,3 +192,13 @@
 .rd-pause-group .rd-resume{background:#1fbf7f;color:#fdfdfd}
 .rd-pause-group button>svg:not(.rd-stop-ring){width:46%;height:46%}
 .rd-ending .rd-map>img{transform:translateX(-50%) translateY(7%) scale(.46)}
+
+/* Consistent generated fictional map at each camera state. */
+.rd-map>img{height:72%;top:9.8%;mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent),linear-gradient(to bottom,transparent,#000 1.5%,#000 98.5%,transparent);mask-composite:intersect}
+.rd-ending .rd-map>img{height:72%;top:9.8%;transform:translateX(-50%) translateY(7%) scale(.49)}
+.rd-result-map>img{transform:translateY(-3%) scale(.76)}
+.rd-content small:has(.traced-type),.rd-mini small:has(.traced-type){display:flex;align-items:center;min-height:16px;justify-content:flex-start}
+.rd-mini small:has(.traced-type){justify-content:center}
+/* The map is an edge-to-edge camera canvas; don't letterbox it during collapse. */
+.rd-map>img{object-fit:cover;mask-image:linear-gradient(to bottom,transparent,#000 1.5%,#000 98.5%,transparent);mask-composite:add;-webkit-mask-composite:source-over}
+.rd-ending .rd-map>img{object-fit:contain;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 2%,#000 98%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
