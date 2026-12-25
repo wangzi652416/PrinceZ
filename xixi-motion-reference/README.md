@@ -39,3 +39,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 
 
 - v7.7: smooth custom vector countdown numerals, fixed shared square viewBox and centered layout throughout the countdown animation. Retain the explicit fictional-data disclosure for public design review.
+
+- v7.8: use a real smooth, offline-cached Roboto Bold numeral subset (SIL OFL) instead of the low-resolution traced metric fonts. Applies to running, finish, records, distance and chart metrics.
