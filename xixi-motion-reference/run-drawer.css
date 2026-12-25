@@ -231,8 +231,8 @@
 .rd-result-footer button{display:flex;align-items:center;justify-content:center;gap:3px}
 /* Pre-start countdown uses fixed traced digits, stays over the map rather than
    covering the whole screen, and starts the demo clock only after 1 ends. */
-.rd-countdown-number{position:absolute;z-index:4;pointer-events:none;top:50%;left:50%;width:auto;height:clamp(84px,24cqw,118px);display:grid;place-items:center;transform:translate(-50%,-50%);color:#20c187;opacity:0}
-.rd-countdown-number svg{height:100%;width:auto;display:block}
+.rd-countdown-number{position:absolute;z-index:4;pointer-events:none;top:50%;left:50%;width:clamp(94px,26cqw,128px);height:clamp(94px,26cqw,128px);display:grid;place-items:center;transform:translate(-50%,-50%);transform-origin:50% 50%;color:#20c187;opacity:0}
+.rd-countdown-number svg{height:100%;width:100%;display:block;overflow:visible;shape-rendering:geometricPrecision}
 .rd-countdown-number b{font-size:clamp(90px,26cqw,122px);font-weight:950;font-style:italic}
 .rd-counting .rd-countdown-number.rd-count-pop{animation:rd-count-pop 1s cubic-bezier(.2,.75,.25,1) both}
 @keyframes rd-count-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(1.16)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}47%{opacity:.98;transform:translate(-50%,-50%) scale(1)}78%,100%{opacity:0;transform:translate(-50%,-50%) scale(.94)}}
